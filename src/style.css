@@ -1,0 +1,38 @@
+@import '@fontsource/ibm-plex-mono/latin-500.css';
+@font-face {
+  font-family: Manrope;
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2') format('woff2');
+}
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+body { margin:0; background:#0b0b14; color:white; font:550 16px/1.5 Manrope,system-ui,sans-serif }
+main { position:fixed; inset:0; user-select:none; -webkit-user-select:none; overflow:hidden; isolation:isolate; text-shadow:0 1px 6px #04040cc9, 0 1px 19px #04040ccb }
+video, canvas, main::before { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+video { object-fit:cover; transform:scaleX(-1); visibility:hidden }
+.live video { visibility:visible }
+.live #sky { opacity:0 }
+.live::before { content:''; z-index:1; background:linear-gradient(#06061157,transparent 20% 78%,#06061161) }
+.live { cursor:none }
+#surface { z-index:2 }
+header, section, #tip, #cue, #unlock { position:absolute; z-index:3; pointer-events:none }
+header { top:max(24px,env(safe-area-inset-top)); left:max(26px,env(safe-area-inset-left)); display:flex; gap:11px; align-items:center; font-size:21px; letter-spacing:-.5px }
+header img { width:35px; filter:drop-shadow(0 1px 6px #15102570) }
+section { inset:0; display:flex; justify-content:center; align-items:center; flex-direction:column; text-align:center; padding:26px }
+section svg { width:min(510px,80vw,106vh); max-height:28vh; filter:drop-shadow(0 0 15px #947fff38); margin-bottom:clamp(10px,3vh,38px) }
+.beam { filter:drop-shadow(0 0 6px #a5a7ff) }
+h1, p { margin:0 }
+h1 { font-size:clamp(24px,3.1vw,42px); line-height:1.2; font-weight:720; letter-spacing:-.045em }
+#detail { color:#cccbde; font-size:clamp(14px,1.35vw,18px); margin-top:13px; max-width:44ch; text-wrap:balance }
+#cue, #tip, #unlock { text-align:center; width:100%; padding:0 16px; text-wrap:balance }
+#cue { top:12%; font-weight:750; font-size:clamp(18px,2vw,27px); letter-spacing:-.02em }
+#tip { bottom:max(5%,env(safe-area-inset-bottom)); font-size:clamp(14px,1.4vw,19px); font-weight:650 }
+#unlock { top:max(28px,env(safe-area-inset-top)); right:22px; width:auto; max-width:55vw; color:#ffe9a2; font-size:14px }
+@media(max-width:600px) {
+  header { font-size:17px; left:16px; gap:7px }
+  header img { width:27px }
+  #unlock { top:24px; right:0; font-size:12px }
+  #cue { top:14% }
+}

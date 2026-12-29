@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b14">
+  <link rel="icon" type="image/svg+xml" href="/logo.svg">
+  <title>Airstrings · Qifteli &amp; Guitar</title>
+</head>
+<body>
+  <main id="stage">
+    <video muted playsinline aria-hidden="true"></video>
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <canvas id="surface" aria-label="Camera-controlled strings"></canvas>
+    <header><img src="/logo.svg" alt="Airstrings"><strong id="instrument">Qifteli</strong></header>
+    <section id="welcome" role="status">
+      <svg viewBox="0 0 520 180" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="light" gradientUnits="userSpaceOnUse" x1="157" x2="363" y1="68" y2="68"><stop stop-color="#9f94ff"/><stop offset=".52" stop-color="#faf4ff"/><stop offset="1" stop-color="#79e3ff"/></linearGradient>
+          <linearGradient id="fade" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <g id="hand" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M32 174 39 136Q43 116 36 89L25 46Q23 35 31 34Q38 33 42 43L54 74 48 23Q47 13 55 12Q63 10 65 23L76 67 77 14Q77 4 86 4Q94 5 94 16L99 63 107 54Q115 44 126 46L153 54Q162 57 157 65Q155 69 146 68L125 65Q118 69 117 80Q116 91 124 95L143 76Q152 64 159 70Q165 76 157 86L132 119Q124 131 108 142L98 174" stroke="url(#fade)" stroke-width="2"/>
+            <path d="M61 143 52 84 39 59 31 42M52 84 70 78 57 20M70 78 90 74 86 13M90 74 109 85 121 55 153 62M61 143 109 85M61 143 103 117 132 103 155 74" stroke="currentColor" opacity=".45" stroke-width="1.7"/>
+            <g fill="currentColor"><circle cx="61" cy="143" r="3"/><circle cx="52" cy="84" r="3"/><circle cx="70" cy="78" r="3"/><circle cx="90" cy="74" r="3"/><circle cx="109" cy="85" r="3"/><circle cx="121" cy="55" r="3"/><circle cx="132" cy="103" r="3"/><circle cx="103" cy="117" r="3"/><circle cx="157" cy="68" r="5"/></g>
+            <circle cx="157" cy="68" r="12" stroke="currentColor"/>
+            <path d="M208 95h-30l7-6m-7 6 7 6" stroke="currentColor" stroke-width="2"/>
+          </g>
+        </defs>
+        <path d="M157 68H363" stroke="url(#light)" stroke-width="2.5" class="beam"/>
+        <use href="#hand" color="#b3a3ff"/><use href="#hand" color="#87eaff" transform="translate(520) scale(-1 1)"/>
+      </svg>
+      <h1 id="title">Starting camera…</h1>
+      <p id="detail">Allow camera access to play. Video stays on this device.</p>
+    </section>
+    <div id="cue" aria-live="polite"></div>
+    <p id="tip"></p>
+    <p id="unlock" hidden>Tap anywhere once to enable sound</p>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

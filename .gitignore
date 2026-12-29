@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+.test-output/
+*.pem
+.env
+.env.*
+*.key
+*.pfx
+*.p12
